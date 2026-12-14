@@ -1,280 +1,661 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arturo Rosales — Portafolio</title>
-<meta name="description" content="Estudiante de Ingeniería Informática en la PUCP. Backend e Inteligencia Artificial.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio de Arturo</title>
+<meta name="claude:search" content="Portafolio personal de un estudiante de ingeniería informática con un visor 3D interactivo de cuatro proyectos de software. Se elige un proyecto, la cámara entra en su pantalla y se recorren todas sus capturas en una galería nítida; también se pueden desplegar sus capas de arquitectura. Diseño minimalista en blanco y negro con modo oscuro, al estilo de un portafolio de desarrollador.">
+<meta name="description" content="Arturo, estudiante de Ingeniería Informática en la PUCP. Backend y, a futuro, inteligencia artificial.">
+<link rel="icon" href="data:,">
+<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-:root{
-  --bg:#ffffff; --surface:#ffffff; --ink:#0a0a0a; --muted:#666666;
-  --accent:#0a0a0a; --sky:#f2f2f2; --teal:#9a9a9a; --line:#e5e5e5;
-  --hatch:rgba(0,0,0,.08);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0a0a0a; --surface:#111111; --ink:#f5f5f5; --muted:#a0a0a0;
-    --accent:#f5f5f5; --sky:#1a1a1a; --teal:#7a7a7a; --line:#262626;
-    --hatch:rgba(255,255,255,.10);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0a0a0a; --surface:#111111; --ink:#f5f5f5; --muted:#a0a0a0;
-  --accent:#f5f5f5; --sky:#1a1a1a; --teal:#7a7a7a; --line:#262626;
-  --hatch:rgba(255,255,255,.10);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.7;transition:background .3s,color .3s}
-h1,h2,h3{font-family:'Bitter',Georgia,serif;line-height:1.15}
-.dot{color:var(--teal)}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-
-/* nav */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bitter',serif;font-weight:700}
-.logo svg{width:34px;height:34px}
-.links{display:flex;gap:24px;align-items:center}
-.links a{text-decoration:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-.links a:hover{color:var(--accent)}
-#theme{background:none;border:2px solid var(--accent);color:var(--accent);border-radius:999px;width:38px;height:38px;cursor:pointer;display:grid;place-items:center}
-#theme:hover{background:var(--accent);color:var(--bg)}
-@media(max-width:720px){.links a.hide{display:none}.links{gap:14px}}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:90px 0 70px}
-.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:400}
-.hero h1 b{font-weight:700}
-.hero p{margin-top:24px;font-size:1.15rem;max-width:520px;color:var(--muted)}
-.hero p strong{color:var(--ink)}
-.cta{display:inline-block;margin-top:32px;padding:14px 28px;border:2px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:600;text-decoration:none;background:repeating-linear-gradient(135deg,var(--hatch) 0 4px,transparent 4px 9px)}
-.cta:hover{background:var(--accent);color:var(--bg)}
-.avatar{position:relative;aspect-ratio:1;max-width:340px;justify-self:center;width:100%}
-.avatar::before{content:"";position:absolute;inset:8% -8% -8% 8%;background:repeating-linear-gradient(135deg,var(--hatch) 0 4px,transparent 4px 9px)}
-.avatar .frame{position:absolute;inset:0;border:2px solid var(--accent);border-radius:18px;background:var(--sky);overflow:hidden;display:grid;place-items:center}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.avatar .mono{font-family:'Bitter',serif;font-size:6rem;font-weight:700;color:var(--accent)}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:50px}}
-
-/* sections */
-section{padding:70px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:700}
-.rule{width:80px;height:3px;background:var(--teal);margin:16px 0 28px}
-.lead{max-width:680px;color:var(--muted);font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.card h3{font-size:1.15rem;margin-bottom:6px}
-.card small{display:block;color:var(--accent);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.93rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tag{font-size:.78rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:34px}
-.skills h3{font-size:1.05rem;margin-bottom:10px}
-.skills ul{list-style:none}
-.skills li{padding:5px 0 5px 18px;position:relative;color:var(--muted);font-size:.95rem}
-.skills li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:2px;background:var(--teal)}
-.status{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--hatch);color:var(--ink);display:inline-block;margin-bottom:10px}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.85rem;text-align:center}
-.contact a.cta{margin-right:12px}
+/* Maqueta blanca de estudio, en blanco y negro; las capturas son el único color. El modo oscuro es el mismo estudio de noche. */
+:root{color-scheme:light;--bg:#f4f4f1;--panel:#fff;--ink:#111;--mute:#5e5e5a;--line:#d8d8d3;--f:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--m:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d0d0c;--panel:#171716;--ink:#ededea;--mute:#9e9e99;--line:#2c2c2a}}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f4f1;--panel:#fff;--ink:#111;--mute:#5e5e5a;--line:#d8d8d3}:root[data-theme=dark]{color-scheme:dark;--bg:#0d0d0c;--panel:#171716;--ink:#ededea;--mute:#9e9e99;--line:#2c2c2a}
+:root[data-tema=light]{color-scheme:light;--bg:#f4f4f1;--panel:#fff;--ink:#111;--mute:#5e5e5a;--line:#d8d8d3}:root[data-tema=dark]{color-scheme:dark;--bg:#0d0d0c;--panel:#171716;--ink:#ededea;--mute:#9e9e99;--line:#2c2c2a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0}h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0}a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit}img{max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mute{color:var(--mute)}.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.btn:hover{border-color:var(--ink)}.btn.pri,.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.ic{width:44px;padding:0;font-size:20px;line-height:1}.btn:disabled{opacity:.4;cursor:default}
+.ia{display:inline-flex;gap:3px;vertical-align:middle;flex:none}.ia i{width:9px;height:9px;border:1.5px solid currentColor;border-radius:2px}.ia i.on{background:currentColor}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="#inicio" aria-label="Inicio">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 32 20 8l16 24Z" fill="var(--line)"/><path d="M4 32 20 8l16 24Z M12 32l8-14 8 14" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        Arturo
-      </a>
-      <div class="links">
-        <a class="hide" href="#sobre-mi">Sobre mí</a>
-        <a class="hide" href="#ciclo">Este ciclo</a>
-        <a class="hide" href="#skills">Skills</a>
-        <a class="hide" href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-        <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">
-          <svg id="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg>
-        </button>
-      </div>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:0}
+.nav .in{display:flex;align-items:center;gap:12px;height:60px}
+.mark{font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.02em;flex:none}
+.links{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;color:var(--mute);padding:10px;font-size:15px}.links a:hover{color:var(--ink)}
+#tema{flex:none;min-height:40px;padding:0 14px;font-size:14px}
+</style>
+<header class="nav band">
+  <div class="in">
+    <a class="mark" href="#inicio">Arturo</a>
+    <nav class="links scroll" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#ciclo">Este ciclo</a><a href="#skills">Habilidades</a><a href="#contacto">Contacto</a>
     </nav>
+    <button class="btn" id="tema" type="button">Modo oscuro</button>
   </div>
 </header>
 
-<main class="wrap" id="inicio">
-  <div class="hero">
-    <div>
-      <h1>Hola, soy<br><b>Arturo</b><span class="dot">.</span></h1>
-      <p>Estudiante de <strong>Ingeniería Informática</strong> en la PUCP (Lima). Me enfoco en <strong>backend</strong> y, a futuro, en <strong>inteligencia artificial</strong>.</p>
-      <a class="cta" href="#proyectos">Ver mis proyectos</a>
-    </div>
-    <div class="avatar">
-      <div class="frame">
-        <!-- Coloca tu imagen en assets/foto.png; si no existe, se muestra la inicial -->
-        <img src="assets/foto.png" alt="Arturo con su perro, en estilo pixel art" onerror="this.remove()">
-        <span class="mono">A</span>
-      </div>
+<style>
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(16px,2vw,28px)}
+.hero .in{display:grid;gap:18px 56px;align-items:end}
+@media(min-width:900px){.hero .in{grid-template-columns:1fr 1.1fr}}
+.hero h1{font-size:clamp(40px,5.2vw,52px)}
+.hero .txt{display:grid;gap:10px}
+</style>
+<section class="band hero" id="inicio">
+  <div class="in">
+    <h1>Hola, soy Arturo.</h1>
+    <div class="txt">
+      <p class="lead">Estudiante de Ingeniería Informática en la PUCP, en Lima. Me enfoco en backend y, a futuro, en inteligencia artificial.</p>
+      <p class="mute">Estos son mis cuatro proyectos principales, ordenados según el grado de uso de inteligencia artificial en su desarrollo. Selecciona uno para recorrer sus pantallas y su arquitectura.</p>
     </div>
   </div>
+</section>
 
-  <section id="sobre-mi">
-    <h2>Sobre mí<span class="dot">.</span></h2>
-    <div class="rule"></div>
-    <p class="lead">Estoy construyendo una base sólida en ingeniería de software, bases de datos, arquitectura de sistemas y fundamentos de computación. Hoy me centro en backend; mi meta es trabajar como ML/AI Engineer y quizá hacer una maestría en IA o Data Science.</p>
-  </section>
-
-  <section id="ciclo">
-    <h2>Lo que estudio este ciclo<span class="dot">.</span></h2>
-    <div class="rule"></div>
-    <div class="grid">
-      <article class="card">
-        <small>1INF30 · 5 créditos</small>
-        <h3>Programación 3</h3>
-        <p>Backend en Java: capas DAO / BL / Model, JDBC, acceso a base de datos, servicios web SOAP y REST, concurrencia, reportes con JasperSoft y despliegue en la nube. También C#.</p>
-        <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">REST</span><span class="tag">GlassFish</span></div>
-      </article>
-      <article class="card">
-        <small>1INF31 · 2.5 créditos</small>
-        <h3>Arquitectura de Software</h3>
-        <p>Diseño y documentación de arquitecturas: atributos de calidad, notación C4 y UML, ADRs, arc42 y estilos como capas, microservicios y orientado a eventos.</p>
-        <div class="tags"><span class="tag">C4</span><span class="tag">UML</span><span class="tag">ADR</span></div>
-      </article>
-      <article class="card">
-        <small>1ELE01 · 3.5 créditos</small>
-        <h3>Arquitectura de Computadoras</h3>
-        <p>Circuitos combinacionales y secuenciales en Logisim, CPU, memorias y programación en ensamblador NASM x86-64 sobre Linux (syscalls, stack, GDB).</p>
-        <div class="tags"><span class="tag">Logisim</span><span class="tag">NASM</span><span class="tag">x86-64</span></div>
-      </article>
-      <article class="card">
-        <small>1INF29 · 2.5 créditos</small>
-        <h3>Sistemas Operativos</h3>
-        <p>Procesos e hilos, sincronización (semáforos, monitores), planificación de CPU y tiempo real, memoria virtual y sistemas de archivos, con prácticas en Linux.</p>
-        <div class="tags"><span class="tag">Linux</span><span class="tag">Procesos</span><span class="tag">Scheduling</span></div>
-      </article>
+<style>
+.visor{padding-top:0;padding-left:0;padding-right:0}
+.marco{position:relative}
+.stage{position:relative;height:clamp(400px,62vh,580px);overflow:hidden;background:var(--bg);user-select:none;-webkit-user-select:none}
+@media(min-width:900px){.stage{height:clamp(480px,64vh,760px)}}
+@media(max-width:899px){.stage.vista{height:clamp(300px,calc(62vw + 32px),62vh)}}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y}
+.con3d #gl{opacity:1}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s;white-space:nowrap}
+.lbl.on{opacity:1}
+.lbl.dev{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:0;background:none;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink)}
+.lbl.dev.on{pointer-events:auto}.lbl.dev:hover span{text-decoration:underline;text-underline-offset:4px}
+.lbl.capa{display:block;font-size:13px;line-height:1.35;white-space:normal;width:max-content;max-width:300px;padding:2px 0 2px 12px;border-left:1px solid var(--ink)}
+.lbl.capa b{font:500 13px var(--m);margin-right:8px}.lbl.capa span{color:var(--mute)}
+.lbl.lat{border-left:0;border-right:1px solid var(--ink);padding:2px 12px 2px 0;text-align:right;max-width:190px}
+@media(max-width:640px){.lbl.capa span{display:none}.lbl.capa b{margin:0}.lbl.dev{display:none}}
+.galeria{position:absolute;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;touch-action:pan-y}
+.galeria.on{opacity:1;visibility:visible;transition:opacity .45s}
+@media(min-width:900px){.galeria{padding:20px max(5vw,16px) 20px calc(max(5vw,16px) + 416px)}}
+.galeria img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 18px 50px rgb(0 0 0/.14);cursor:zoom-in;background:var(--panel)}
+.gira{position:absolute;right:max(5vw,16px);bottom:12px;font-size:13px;color:var(--mute);display:none}
+.con3d .gira{display:block}.galeria.on~.gira{display:none}
+.fb{position:absolute;inset:0;padding:20px max(5vw,16px);display:grid;place-items:center}
+.con3d .fb{display:none}
+.fb.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:center}
+.fb button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;display:grid;text-align:start}
+.fb button img{aspect-ratio:16/9;object-fit:cover;object-position:top left;width:100%;display:block}.fb button span{padding:8px 12px;font-weight:500}
+.pila{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:min(440px,100%)}
+.pila li{border:1px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--panel);font-size:14px}.pila b{font:500 13px var(--m);margin-right:8px}
+@media(min-width:900px){.stage:not(.con3d) .fb{padding-left:calc(max(5vw,16px) + 420px)}.fb.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ficha{display:grid;gap:12px;margin:16px max(5vw,16px) 0}
+.ficha.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+@media(min-width:900px){.ficha{position:absolute;left:max(5vw,16px);top:24px;width:384px;margin:0}}
+.f-t{font-size:20px;font-weight:600;letter-spacing:-.01em}
+#f-n{font-size:32px}
+.f-ia{display:flex;align-items:center;gap:10px;font-weight:500}
+.f-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.f-cap .g{grid-column:1/-1;color:var(--mute);font-size:13px}
+.f-acc{display:flex;flex-wrap:wrap;gap:8px}
+.f-link{font-size:15px;justify-self:start}
+.rail{position:relative;display:flex;gap:22px;overflow-x:auto;padding:16px max(5vw,16px) 8px;scrollbar-width:thin}
+.rail[hidden]{display:none}
+.grp{flex:none;display:grid;gap:6px;align-content:start}
+.grp p{font-size:13px;color:var(--mute)}
+.th{display:flex;gap:6px}
+.th button{flex:none;width:116px;aspect-ratio:16/10;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+.th button:hover{opacity:1}
+.th button[aria-current=true]{opacity:1;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.sel{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;padding-inline:max(5vw,16px)}
+.sel .btn{gap:10px}
+.nota{text-align:center;font-size:13px;color:var(--mute);margin-top:12px;padding-inline:16px}
+</style>
+<section class="band visor" id="visor" aria-label="Visor de proyectos">
+  <div class="marco">
+    <div class="stage" id="stage">
+      <div class="fb" id="fb"></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="galeria" id="gal" aria-hidden="true"><img id="g-img" alt=""></div>
+      <p class="gira">Arrastra para girar</p>
     </div>
-  </section>
+    <aside class="ficha" id="ficha" aria-live="polite">
+      <div id="f-intro">
+        <p class="f-t">Cuatro proyectos.</p>
+        <p class="mute">Ordenados de izquierda a derecha según el uso de IA en su desarrollo. Selecciona uno.</p>
+      </div>
+      <div id="f-foco" hidden style="display:none;gap:12px">
+        <p class="mute" id="f-tipo"></p>
+        <h2 id="f-n"></h2>
+        <p id="f-breve"></p>
+        <p class="f-ia" id="f-ia"></p>
+        <div class="f-cap"><span class="g" id="f-cg"></span><span id="f-ct"></span><span class="mute" id="f-cn"></span></div>
+        <div class="f-acc">
+          <button class="btn ic" id="f-prev" type="button" aria-label="Pantalla anterior">‹</button>
+          <button class="btn ic" id="f-next" type="button" aria-label="Pantalla siguiente">›</button>
+          <button class="btn" id="f-capas" type="button" aria-pressed="false">Arquitectura</button>
+          <button class="btn" id="f-amp" type="button">Ampliar</button>
+        </div>
+        <a class="f-link" id="f-link" href="#proyectos">Detalles del proyecto</a>
+      </div>
+    </aside>
+  </div>
+  <div class="rail" id="rail" hidden aria-label="Todas las pantallas"></div>
+  <div class="sel" id="sel" aria-label="Elegir proyecto"></div>
+  <p class="nota">Las capturas usan datos de prueba.</p>
+</section>
 
-  <section id="skills">
-    <h2>Habilidades técnicas<span class="dot">.</span></h2>
-    <div class="rule"></div>
-    <div class="skills">
+<style>
+.cab{display:grid;gap:16px 56px;margin-bottom:48px}
+@media(min-width:900px){.cab{grid-template-columns:1fr 1.1fr;align-items:end}}
+.obras{display:grid;gap:64px 56px}
+@media(min-width:900px){.obras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.obra{border-top:1px solid var(--ink);padding-top:20px;display:grid;gap:14px;align-content:start}
+.obra h3{font-size:30px}
+.o-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.o-ia{display:flex;align-items:center;gap:10px;font-weight:500}
+.tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-block:4px}
+.mini{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);cursor:zoom-in;aspect-ratio:16/10}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.obra dl{margin:0;display:grid}
+.obra dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-block:10px}
+.obra dt{color:var(--mute)}.obra dd{margin:0}
+.o-pie{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.otros-t{font-size:22px;margin:72px 0 12px}
+.otros{list-style:none;padding:0;margin:0}
+.otros li{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline}
+.otros a{font-weight:500}
+</style>
+<section class="band" id="proyectos">
+  <div class="in">
+    <div class="cab">
+      <h2>Proyectos.</h2>
+      <p class="lead">Cada proyecto corresponde a una etapa de aprendizaje distinta: de los fundamentos de backend y frontend, trabajados en equipo, al desarrollo asistido por inteligencia artificial.</p>
+    </div>
+    <div class="obras" id="obras"></div>
+    <h3 class="otros-t">Otros proyectos</h3>
+    <ul class="otros" id="otros"></ul>
+  </div>
+</section>
+
+<style>
+.dos{display:grid;gap:20px 56px}
+@media(min-width:900px){.dos{grid-template-columns:1fr 1.5fr}}
+.grande{font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.015em;margin-bottom:16px}
+.sobre{border-top:1px solid var(--line)}
+</style>
+<section class="band sobre" id="sobre-mi">
+  <div class="in dos">
+    <h2>Sobre mí.</h2>
+    <div>
+      <p class="grande">Estoy construyendo una base sólida en ingeniería de software, bases de datos, arquitectura de sistemas y fundamentos de computación.</p>
+      <p class="lead mute">Hoy me centro en backend; mi meta es trabajar como ML/AI Engineer y quizá hacer una maestría en IA o Data Science.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cursos,.grupos{display:grid;gap:36px 32px;margin-top:40px}
+@media(min-width:700px){.cursos,.grupos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.cursos,.grupos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.curso,.grupo{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:10px;align-content:start}
+.curso h3,.grupo h3{font-size:21px;letter-spacing:-.015em}
+.cod{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.grupo ul{list-style:none;margin:0;padding:0}.grupo li{padding:7px 0;border-bottom:1px solid var(--line)}
+.aprende{margin-top:48px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.aprende h3{font-size:21px;margin-right:8px}
+.usados{margin-top:20px;font-size:15px}
+</style>
+<section class="band sobre" id="ciclo">
+  <div class="in">
+    <h2>Lo que estudio este ciclo.</h2>
+    <div class="cursos" id="cursos"></div>
+  </div>
+</section>
+<section class="band sobre" id="skills">
+  <div class="in">
+    <h2>Habilidades técnicas.</h2>
+    <div class="grupos" id="grupos"></div>
+    <p class="usados mute">En mis proyectos también trabajé, con asistencia de IA, con Spring Boot, Blazor y C#, React, Docker y PostgreSQL.</p>
+    <div class="aprende"><h3>Aprendiendo ahora</h3><div class="tags"><span>Python aplicado a IA</span><span>Machine Learning (fundamentos)</span></div></div>
+  </div>
+</section>
+
+<style>
+.contacto{background:var(--ink);color:var(--bg)}
+.contacto .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,var(--ink))}
+.contacto .btn:hover{border-color:var(--bg)}
+.contacto .btn.pri{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.contacto .dos{align-items:end}
+.c-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pie{margin-top:clamp(48px,8vw,96px);padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));font-size:14px;color:color-mix(in srgb,var(--bg) 65%,var(--ink));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="band contacto" id="contacto">
+  <div class="in">
+    <div class="dos">
+      <h2>Hablemos.</h2>
       <div>
-        <h3>Lenguajes</h3>
-        <ul>
-          <li>Java: POO, colecciones, JDBC, capas DAO/BL</li>
-          <li>C++: POO, punteros, memoria dinámica, STL</li>
-          <li>SQL y PL/SQL: procedimientos, funciones, triggers</li>
-          <li>Ensamblador NASM x86-64 y C# (en curso)</li>
-          <li>Python (en aprendizaje)</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Backend y datos</h3>
-        <ul>
-          <li>Modelado Entidad-Relación y relacional</li>
-          <li>Oracle SQL Developer y MySQL</li>
-          <li>Transacciones, concurrencia y bloqueos</li>
-          <li>Lógica de negocio en base de datos</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Diseño y análisis</h3>
-        <ul>
-          <li>Casos de uso, historias de usuario, requisitos</li>
-          <li>UML y modelo C4</li>
-          <li>Registros de decisiones (ADR)</li>
-          <li>Estructuras de datos y análisis de complejidad</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Herramientas</h3>
-        <ul>
-          <li>Git y GitHub</li>
-          <li>IntelliJ IDEA, CLion, VS Code, PyCharm</li>
-          <li>Maven, Oracle SQL Developer, MySQL Workbench</li>
-        </ul>
+        <p class="lead">Estoy abierto a prácticas, proyectos y a conversar sobre backend e inteligencia artificial.</p>
+        <div class="c-links">
+          <a class="btn pri" href="https://github.com/nikitcodes">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/arturo-rosales-aguilar-70b6a03a8/">LinkedIn</a>
+        </div>
       </div>
     </div>
-  </section>
+    <div class="pie"><span>© 2026 Arturo Rosales · Lima, Perú</span><span>Hecho con Three.js</span></div>
+  </div>
+</section>
 
-  <section id="aprendiendo">
-    <h2>Aprendiendo ahora<span class="dot">.</span></h2>
-    <div class="rule"></div>
-    <div class="tags" style="margin-top:0">
-      <span class="tag">Python aplicado a IA</span>
-      <span class="tag">Machine Learning (fundamentos)</span>
-    </div>
-  </section>
-
-  <section id="proyectos">
-    <h2>Proyectos<span class="dot">.</span></h2>
-    <div class="rule"></div>
-    <div class="grid">
-      <a class="card" href="https://github.com/nikitcodes/Universidad-" target="_blank" rel="noopener" style="text-decoration:none">
-        <span class="status">Público</span>
-        <h3>Universidad</h3>
-        <p>Repositorio académico con trabajos, prácticas y proyectos de la carrera.</p>
-      </a>
-      <a class="card" href="https://github.com/nikitcodes/Learning-React-Pomodoro" target="_blank" rel="noopener" style="text-decoration:none">
-        <span class="status">Público</span>
-        <h3>Learning-React-Pomodoro</h3>
-        <p>Aplicación Pomodoro construida para aprender React.</p>
-      </a>
-      <div class="card">
-        <span class="status">Privado · en construcción</span>
-        <h3>sistema-academico-fullstack</h3>
-        <p>Sistema académico con backend en Java y base de datos MySQL.</p>
-      </div>
-      <div class="card">
-        <span class="status">Privado · en construcción</span>
-        <h3>NKT-Music</h3>
-        <p>Proyecto personal en Java.</p>
-      </div>
-      <div class="card">
-        <span class="status">Privado · en construcción</span>
-        <h3>Nix</h3>
-        <p>Asistente de escritorio. Proyecto personal.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto" class="contact">
-    <h2>Hablemos<span class="dot">.</span></h2>
-    <div class="rule"></div>
-    <p class="lead" style="margin-bottom:28px">Estoy abierto a prácticas, proyectos y conversar sobre backend e IA.</p>
-    <a class="cta" href="https://github.com/nikitcodes" target="_blank" rel="noopener">GitHub</a>
-    <a class="cta" href="https://www.linkedin.com/in/arturo-rosales-aguilar-70b6a03a8/" target="_blank" rel="noopener">LinkedIn</a>
-  </section>
-</main>
-
-<footer>© <span id="year"></span> Arturo Rosales · Lima, Perú</footer>
+<style>
+#lb{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel);color:var(--ink);max-width:min(1600px,96vw);width:100%}
+#lb::backdrop{background:rgb(0 0 0/.75)}
+#lb figure{margin:0;display:grid;gap:10px}
+#lb img{width:100%;max-height:80vh;object-fit:contain;border-radius:8px;background:var(--bg)}
+.lb-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
+.lb-bar div{display:flex;gap:8px}
+</style>
+<dialog id="lb" aria-label="Pantalla ampliada">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <div class="lb-bar"><div><button class="btn ic" id="lb-prev" type="button" aria-label="Anterior">‹</button><button class="btn ic" id="lb-next" type="button" aria-label="Siguiente">›</button></div><button class="btn" id="lb-x" type="button">Cerrar</button></div>
+</dialog>
 
 <script>
-(function(){
-  var root=document.documentElement, ico=document.getElementById('ico');
-  var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-  var moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-  function current(){
-    var t=root.getAttribute('data-theme');
-    if(t) return t;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  }
-  function paint(){ ico.innerHTML = current()==='dark'?sun:moon; }
-  try{ var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s); }catch(e){}
-  paint();
-  document.getElementById('theme').addEventListener('click',function(){
-    var n=current()==='dark'?'light':'dark';
-    root.setAttribute('data-theme',n);
-    try{ localStorage.setItem('theme',n); }catch(e){}
-    paint();
-  });
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
+{
+/* ======================================================================
+   PROYECTOS. Para agregar uno nuevo, copia un objeto al final de P:
+   disp: 'monitor' | 'laptop' | 'ventana' | 'isla'  (forma del dispositivo 3D)
+   ia: 1 a 4 (grado de uso de IA en el desarrollo)
+   caps: [grupo, archivo, título, proporción]; las imágenes van en
+         assets/<id>/<archivo>.webp y su miniatura en assets/<id>/th/
+   capas: de arriba (interfaz) hacia abajo (datos); la última se dibuja
+          como base de datos. Una capa con lado:1 se dibuja al costado.
+   ====================================================================== */
+const CAPS={vizvall:[["Acceso", "registro", "Registro de paciente", 1.778], ["Paciente", "pac-inicio", "Inicio del paciente", 1.778], ["Paciente", "pac-panel", "Panel del paciente", 1.777], ["Paciente", "pac-agendar", "Reservar una cita", 1.778], ["Paciente", "pac-paso1", "Reserva, paso 1: especialidad", 1.778], ["Paciente", "pac-paso2", "Reserva, paso 2: médico, fecha y horario", 1.778], ["Paciente", "pac-paso3", "Reserva, paso 3: resumen y costo", 1.778], ["Paciente", "pac-pago", "Reserva, paso 4: evidencia de pago", 1.778], ["Paciente", "pac-listo", "Cita reservada", 1.778], ["Paciente", "pac-historia", "Historia clínica", 1.778], ["Paciente", "pac-lab", "Resultados de laboratorio", 1.778], ["Médico", "med-inicio", "Inicio del médico", 1.778], ["Médico", "med-agenda", "Agenda y disponibilidad", 1.778], ["Médico", "med-citas", "Citas médicas", 1.778], ["Médico", "med-atenciones", "Atenciones médicas", 1.778], ["Médico", "med-historia", "Historia clínica de un paciente", 1.778], ["Médico", "med-cuenta", "Mi cuenta", 1.778], ["Enfermería", "enf-inicio", "Inicio de enfermería", 1.778], ["Enfermería", "enf-triaje", "Registro de signos vitales y triaje", 1.778], ["Enfermería", "enf-triajes", "Triajes del día", 1.778], ["Enfermería", "enf-muestras", "Muestras de laboratorio", 1.778], ["Administración", "adm-inicio", "Inicio de administración", 1.778], ["Administración", "adm-reporte", "Reporte financiero", 1.778], ["Administración", "adm-cuentas", "Cuentas de usuario", 1.778], ["Administración", "adm-nuevo", "Nuevo personal administrativo", 1.783], ["Administración", "adm-enfermeras", "Enfermeras", 1.778], ["Administración", "adm-generales", "Médicos generales", 1.778], ["Administración", "adm-especialistas", "Médicos especialistas", 1.778], ["Administración", "adm-pagos", "Gestión de pagos", 1.778]],academico:[["Acceso", "login", "Inicio de sesión", 1.188], ["Inicio", "inicio", "Lo que toca hoy", 1.778], ["Inicio", "menu", "Menú lateral abierto", 1.778], ["Inicio", "oscuro", "Modo oscuro", 1.778], ["Organización", "cursos", "Mis cursos", 1.778], ["Organización", "horario", "Horario semanal", 1.778], ["Organización", "actividades", "Actividades", 1.778], ["Estudio", "estudio", "Modo estudio", 1.778], ["Estudio", "asistente", "Asistente con IA", 2.158], ["Comunidad", "mensajes", "Mensajes", 1.778], ["Comunidad", "contactos", "Contactos", 1.778]],nkt:[["Escuchar", "inicio", "Inicio", 1.778], ["Escuchar", "buscar", "Catálogo y búsqueda", 1.778], ["Biblioteca", "biblioteca", "Biblioteca", 1.778], ["Biblioteca", "megusta", "Me gusta", 1.778], ["Biblioteca", "playlist", "Nueva playlist", 1.775], ["Cuenta", "subir", "Mis canciones: subir MP3", 1.778], ["Cuenta", "perfil", "Perfil y apariencia", 1.778]],nix:[["Isla", "escritorio", "La isla sobre el escritorio", 1.861], ["Isla", "isla", "Isla abierta", 3.244], ["Panel", "hoy", "Hoy", 1.115], ["Panel", "tareas", "Tareas y notas", 1.115], ["Panel", "horario", "Horario", 1.115], ["Panel", "horario-escritorio", "Horario sobre el escritorio", 1.861], ["Panel", "musica", "Música con letra sincronizada", 1.86], ["Ajustes", "apariencia", "Apariencia", 1.137], ["Ajustes", "voz", "Voz", 1.115], ["Ajustes", "claves", "Proveedores de IA", 1.115]]};
+const P=[
+{id:'vizvall',nombre:'Vizvall',disp:'monitor',ia:1,iaTxt:'IA como apoyo puntual',
+ tipo:'Proyecto grupal · Programación 3 · 2026‑2',
+ breve:'Sistema web para un centro médico con cuatro roles: paciente, médico, enfermería y administración.',
+ texto:['Proyecto grupal del curso Programación 3. Implementa un backend en Java organizado por capas sobre MySQL y una interfaz web en Blazor (C#). Mi aporte se centró en el backend: modelo de datos, lógica de negocio y servicios REST.',
+  'Fue mi punto de partida en el desarrollo backend y frontend. La IA se utilizó como apoyo puntual para resolver dudas y depurar errores.'],
+ hace:'Registro de pacientes, reserva de citas en cuatro pasos con pago por Yape, Plin o transferencia, agenda médica, atenciones e historias clínicas, triaje con IMC y alertas, muestras de laboratorio, gestión de personal y cuentas, gestión de pagos y reportes financieros exportables a PDF.',
+ stack:['Java','Maven','JDBC','MySQL','REST','C#','Blazor'],
+ capas:[{n:'Interfaz',t:'Blazor · C#'},{n:'Servicios REST',t:'Java'},{n:'BL',t:'Reglas de negocio y transacciones'},{n:'DAO',t:'Consultas SQL por entidad'},{n:'DBManager',t:'Conexión a la base'},{n:'MySQL',t:'Datos del centro médico'},{n:'Model',t:'Entidades con herencia: Persona, Empleado, Médico',lado:1}],
+ repo:'https://github.com/nikitcodes/Sistema-Consultorio-Medico',
+ caps:CAPS.vizvall,ini:'med-agenda',portada:'med-agenda',dest:['med-agenda','pac-paso2','enf-triajes','adm-reporte']},
+{id:'academico',nombre:'Sistema Académico',disp:'laptop',ia:2,iaTxt:'Desarrollo asistido por IA',
+ tipo:'Proyecto personal · noviembre 2026',
+ breve:'Plataforma personal para gestionar la vida universitaria: cursos, notas, horario, actividades y un asistente con IA.',
+ texto:['Proyecto personal en el que apliqué y amplié la arquitectura por capas aprendida en Vizvall: API REST con Spring Boot, 118 procedimientos almacenados en MySQL, contenedores con Docker e integración continua con GitHub Actions.',
+  'Con los fundamentos ya consolidados, utilicé asistentes de IA de forma más intensiva para acelerar la implementación.'],
+ hace:'Cursos con notas y avance del sílabo, horario semanal, actividades con prioridad, apuntes y archivos, modo estudio con temporizador, mensajería y contactos entre compañeros, modo oscuro y un asistente que consulta solo los datos del usuario y pide confirmación antes de crear registros.',
+ stack:['Java 21','Maven multimódulo','Spring Boot 3','MySQL 8.4','Blazor Server (.NET 10)','React','Docker Compose','GitHub Actions','OpenRouter'],
+ capas:[{n:'Interfaz',t:'Blazor Server .NET 10 con islas de React'},{n:'SA-API',t:'API REST en Spring Boot, con JWT'},{n:'SA-BL',t:'Lógica de negocio y herramientas del asistente'},{n:'SA-DAO',t:'Acceso a datos con procedimientos almacenados'},{n:'SA-DBManager',t:'Conexión a la base'},{n:'MySQL 8.4',t:'23 tablas y 118 procedimientos'},{n:'SA-Model',t:'Entidades compartidas por todas las capas',lado:1}],
+ repo:null,
+ caps:CAPS.academico,ini:'inicio',portada:'inicio',dest:['inicio','cursos','estudio','asistente']},
+{id:'nkt',nombre:'NKT Music',disp:'ventana',ia:3,iaTxt:'Generado mayormente con IA',
+ tipo:'Proyecto personal · noviembre 2026',
+ breve:'Reproductor de música de escritorio, inspirado en Spotify.',
+ texto:['Proyecto personal para aprender Spring Boot, un framework con el que tenía poca experiencia. La mayor parte del código se generó con asistentes de IA, a partir de mis conocimientos básicos del framework.',
+  'Me permitió estudiar seguridad en aplicaciones web: cifrado de contraseñas con BCrypt, autenticación con JWT y control de acceso por roles.'],
+ hace:'Catálogo con búsqueda y filtros, cola reordenable, playlists públicas o privadas, me gusta, historial, letras sincronizadas, subida de MP3 propios o con licencia libre, perfil con temas y colores de acento, panel de administración y mini reproductor en la app de escritorio.',
+ stack:['Java 21','Spring Boot 4.1','Spring Security','JWT','JdbcTemplate','PostgreSQL 17','Docker','React 19','TypeScript','Vite','Electron'],
+ capas:[{n:'App de escritorio',t:'React y Electron'},{n:'HTTP + JSON',t:'Token JWT en cada petición'},{n:'Controllers',t:'Spring Web MVC'},{n:'Services',t:'Reglas del reproductor'},{n:'Repositories',t:'SQL con JdbcTemplate'},{n:'PostgreSQL 17',t:'Datos, más una carpeta con el audio'},{n:'Spring Security',t:'BCrypt, JWT y roles',lado:1}],
+ repo:null,
+ caps:CAPS.nkt,ini:'inicio',portada:'inicio',dest:['inicio','buscar','megusta','perfil']},
+{id:'nix',nombre:'NIX',disp:'isla',ia:4,iaTxt:'Desarrollado íntegramente con IA',
+ tipo:'Proyecto personal · fuera de la universidad',
+ breve:'Asistente de escritorio que se despliega desde la parte superior de la pantalla.',
+ texto:['Proyecto personal, independiente de la universidad, desarrollado íntegramente con asistentes de IA. El objetivo fue experimentar con el desarrollo guiado por IA y obtener un prototipo funcional en poco tiempo.',
+  'Funciona como una isla flotante con tareas, horario y música, y recibe órdenes por voz mediante un atajo de teclado o la frase «Oye Nix».'],
+ hace:'Tareas y notas, horario de clases, temporizador, pomodoro, control de música con letra sincronizada, temas con color de acento y transparencia, y voz: «Oye Nix» se detecta en el propio equipo, sin conexión a internet.',
+ stack:['Groq','Whisper','OpenRouter','Gemini'],
+ capas:[{n:'Isla',t:'Interfaz sobre el escritorio'},{n:'Voz',t:'Atajo o «Oye Nix», detectado en el equipo'},{n:'Transcripción',t:'Whisper, a través de Groq'},{n:'Modelo',t:'OpenRouter, con Gemini de respaldo'},{n:'Datos',t:'Guardados en el propio equipo'}],
+ repo:null,
+ caps:CAPS.nix,ini:'hoy',portada:'portada',dest:['escritorio','hoy','musica','voz']}
+];
+P.forEach(p=>{p.caps=p.caps.map(([g,s,t,a])=>({g,s,t,a,src:`assets/${p.id}/${s}.webp`,th:`assets/${p.id}/th/${s}.webp`}));p.k0=Math.max(0,p.caps.findIndex(c=>c.s===p.ini));p.portada=`assets/${p.id}/${p.portada}.webp`});
+const OTROS=[
+ {n:'Universidad',d:'Repositorio académico con trabajos, prácticas y proyectos de la carrera.',url:'https://github.com/nikitcodes/Universidad-'},
+ {n:'Learning-React-Pomodoro',d:'Aplicación Pomodoro construida para aprender React.',url:'https://github.com/nikitcodes/Learning-React-Pomodoro'}
+];
+const CURSOS=[
+ {c:'1INF30 · 5 créditos',n:'Programación 3',d:'Backend en Java: capas DAO, BL y Model, JDBC, acceso a base de datos, servicios web SOAP y REST, concurrencia, reportes con JasperSoft y despliegue en la nube. También C#.',t:['Java','MySQL','REST','GlassFish']},
+ {c:'1INF31 · 2.5 créditos',n:'Arquitectura de Software',d:'Diseño y documentación de arquitecturas: atributos de calidad, notación C4 y UML, ADRs, arc42 y estilos como capas, microservicios y orientado a eventos.',t:['C4','UML','ADR']},
+ {c:'1ELE01 · 3.5 créditos',n:'Arquitectura de Computadoras',d:'Circuitos combinacionales y secuenciales en Logisim, CPU, memorias y programación en ensamblador NASM x86-64 sobre Linux (syscalls, stack, GDB).',t:['Logisim','NASM','x86-64']},
+ {c:'1INF29 · 2.5 créditos',n:'Sistemas Operativos',d:'Procesos e hilos, sincronización (semáforos, monitores), planificación de CPU y tiempo real, memoria virtual y sistemas de archivos, con prácticas en Linux.',t:['Linux','Procesos','Scheduling']}
+];
+const GRUPOS=[
+ {n:'Lenguajes',l:['Java: POO, colecciones, JDBC, capas DAO/BL','C++: POO, punteros, memoria dinámica, STL','SQL y PL/SQL: procedimientos, funciones, triggers','Ensamblador NASM x86-64 y C# (en curso)','Python (en aprendizaje)']},
+ {n:'Backend y datos',l:['Modelado entidad-relación y relacional','Oracle SQL Developer y MySQL','Transacciones, concurrencia y bloqueos','Lógica de negocio en base de datos']},
+ {n:'Diseño y análisis',l:['Casos de uso, historias de usuario, requisitos','UML y modelo C4','Registros de decisiones (ADR)','Estructuras de datos y análisis de complejidad']},
+ {n:'Herramientas',l:['Git y GitHub','IntelliJ IDEA, CLion, VS Code, PyCharm','Maven, Oracle SQL Developer, MySQL Workbench']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sq=n=>`<span class="ia" role="img" aria-label="Uso de IA: ${n} de 4">${[1,2,3,4].map(k=>`<i${k<=n?' class="on"':''}></i>`).join('')}</span>`;
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const app=window.app={P,esc,sq,mode:'todos',sel:0,capas:false,cap:P.map(p=>p.k0),hooks:[],con3d:false};
+const stage=$('#stage'),gal=$('#gal'),gimg=$('#g-img'),rail=$('#rail');
+
+/* Proyectos en texto */
+$('#obras').innerHTML=P.map((p,i)=>{
+ const L=p.capas.filter(c=>!c.lado),lat=p.capas.find(c=>c.lado),ds=p.dest.map(s=>p.caps.findIndex(c=>c.s===s)).filter(k=>k>=0);
+ return `<article class="obra" id="p-${p.id}">
+  <div class="o-cab"><h3>${esc(p.nombre)}</h3><p class="mute">${esc(p.tipo)}</p></div>
+  <p class="o-ia">${sq(p.ia)}<span>${esc(p.iaTxt)}</span></p>
+  ${p.texto.map(t=>`<p>${esc(t)}</p>`).join('')}
+  <div class="tira">${ds.map(k=>{const c=p.caps[k];return `<button class="mini" type="button" data-p="${i}" data-k="${k}" aria-label="Ampliar: ${esc(c.t)}"><img src="${esc(c.th)}" alt="${esc(c.t)}" loading="lazy" decoding="async"></button>`}).join('')}</div>
+  <dl>
+   <div><dt>Funciones</dt><dd>${esc(p.hace)}</dd></div>
+   <div><dt>Tecnologías</dt><dd>${p.stack.map(esc).join(' · ')}</dd></div>
+   <div><dt>Arquitectura</dt><dd>${L.map(c=>esc(c.n)).join(' → ')}${lat?`, con ${esc(lat.n)} como capa transversal`:''}</dd></div>
+  </dl>
+  <p class="o-pie"><button class="btn pri" type="button" data-ver="${i}">Ver las ${p.caps.length} pantallas</button>${p.repo?`<a class="btn" href="${esc(p.repo)}">Repositorio en GitHub</a>`:'<span class="mute">Repositorio privado</span>'}</p>
+ </article>`}).join('');
+$('#otros').innerHTML=OTROS.map(o=>`<li><a href="${esc(o.url)}">${esc(o.n)}</a><span class="mute">${esc(o.d)}</span></li>`).join('');
+$('#cursos').innerHTML=CURSOS.map(c=>`<div class="curso"><p class="cod">${esc(c.c)}</p><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><div class="tags">${c.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+$('#grupos').innerHTML=GRUPOS.map(g=>`<div class="grupo"><h3>${esc(g.n)}</h3><ul>${g.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('#sel').innerHTML=`<button class="btn" type="button" data-i="-1">Todos</button>`+P.map((p,i)=>`<button class="btn" type="button" data-i="${i}"><span>${esc(p.nombre)}</span>${sq(p.ia)}</button>`).join('');
+
+/* Vista sin 3D: se ve mientras carga o si el navegador no tiene WebGL */
+const fb=$('#fb');
+function fallback(){
+ if(stage.classList.contains('con3d'))return;
+ if(app.mode==='todos'){fb.className='fb grid';fb.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}"><img src="${esc(p.caps[p.k0].th)}" alt=""><span>${esc(p.nombre)}</span></button>`).join('');return}
+ fb.className='fb';fb.innerHTML=app.capas?`<ol class="pila">${P[app.sel].capas.map(x=>`<li><b>${esc(x.n)}</b>${esc(x.t)}</li>`).join('')}</ol>`:'';
+}
+fb.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)app.select(+b.dataset.i)});
+
+/* Galería: la pantalla seleccionada a tamaño completo */
+const pre={};
+function preload(src){if(pre[src])return;const im=new Image();im.decoding='async';im.src=src;pre[src]=im}
+function galeria(on){gal.classList.toggle('on',on);gal.setAttribute('aria-hidden',String(!on))}
+app.galeria=galeria;
+let railFor=-1;
+function setRail(){
+ const p=P[app.sel];
+ if(railFor!==app.sel){railFor=app.sel;const gs=[...new Set(p.caps.map(c=>c.g))];
+  rail.innerHTML=gs.map(g=>`<div class="grp"><p>${esc(g)}</p><div class="th">${p.caps.map((c,k)=>c.g!==g?'':`<button type="button" data-k="${k}" aria-label="${esc(c.t)}"><img src="${esc(c.th)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>`).join('');
+  rail.scrollLeft=0}
+ const k=app.cap[app.sel];
+ rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.k===k)));
+ const b=rail.querySelector(`button[data-k="${k}"]`);
+ if(b)rail.scrollTo({left:b.offsetLeft-rail.clientWidth/2+b.offsetWidth/2,behavior:rm.matches?'auto':'smooth'});
+}
+rail.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){app.cap[app.sel]=+b.dataset.k;if(app.capas)app.capas=false;render()}});
+
+/* Ficha y estado */
+function render(){
+ const foco=app.mode==='foco',f=$('#ficha');
+ $('#f-intro').hidden=foco;$('#f-foco').hidden=!foco;$('#f-foco').style.display=foco?'grid':'none';
+ f.classList.toggle('panel',foco);rail.hidden=!foco;stage.classList.toggle('vista',foco&&!app.capas);
+ if(foco){
+  const p=P[app.sel],k=app.cap[app.sel],c=p.caps[k];
+  $('#f-tipo').textContent=p.tipo;$('#f-n').textContent=p.nombre;$('#f-breve').textContent=p.breve;
+  $('#f-ia').innerHTML=sq(p.ia)+`<span>${esc(p.iaTxt)}</span>`;
+  $('#f-cg').textContent=app.capas?'Arquitectura':c.g;$('#f-ct').textContent=app.capas?'De la interfaz a los datos':c.t;$('#f-cn').textContent=app.capas?'':`${k+1} / ${p.caps.length}`;
+  $('#f-capas').setAttribute('aria-pressed',String(app.capas));$('#f-capas').textContent=app.capas?'Pantallas':'Arquitectura';
+  $('#f-link').href='#p-'+p.id;
+  if(gimg.getAttribute('src')!==c.src){gimg.src=c.src;gimg.alt=`${p.nombre}: ${c.t}`}
+  const n=p.caps.length;preload(p.caps[(k+1)%n].src);preload(p.caps[(k-1+n)%n].src);
+  setRail();
+ }
+ if(!foco||app.capas)galeria(false);else if(!app.con3d)galeria(true);
+ document.querySelectorAll('#sel button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===(foco?app.sel:-1))));
+ fallback();app.hooks.forEach(h=>h());
+}
+app.render=render;
+app.select=i=>{if(i<0){app.mode='todos';app.capas=false}else{if(app.sel!==i||app.mode!=='foco')app.capas=false;app.mode='foco';app.sel=i}render()};
+app.toggleCapas=()=>{app.capas=!app.capas;render()};
+app.stepCap=d=>{if(app.mode!=='foco')return;const n=P[app.sel].caps.length;app.cap[app.sel]=(app.cap[app.sel]+d+n)%n;if(app.capas)app.capas=false;render()};
+
+$('#sel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)app.select(+b.dataset.i)});
+$('#f-prev').onclick=()=>app.stepCap(-1);$('#f-next').onclick=()=>app.stepCap(1);
+$('#f-capas').onclick=()=>app.toggleCapas();$('#f-amp').onclick=()=>openLB(app.sel,app.cap[app.sel]);
+gimg.addEventListener('click',()=>openLB(app.sel,app.cap[app.sel]));
+let sw=null;
+gal.addEventListener('pointerdown',e=>{sw={x:e.clientX,y:e.clientY}});
+gal.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){app.stepCap(dx<0?1:-1)}});
+gimg.addEventListener('dragstart',e=>e.preventDefault());
+$('#visor').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&app.mode==='foco')app.select(-1);
+ else if(app.mode==='foco'&&!e.target.closest('#sel')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();app.stepCap(e.key==='ArrowRight'?1:-1)}
+});
+$('#obras').addEventListener('click',e=>{
+ const v=e.target.closest('[data-ver]');if(v){app.select(+v.dataset.ver);$('#visor').scrollIntoView({behavior:rm.matches?'auto':'smooth'});return}
+ const m=e.target.closest('.mini');if(m)openLB(+m.dataset.p,+m.dataset.k);
+});
+
+/* Pantalla ampliada */
+const lb=$('#lb');let lbP=0,lbK=0;
+function showLB(){const p=P[lbP],c=p.caps[lbK];$('#lb-img').src=c.src;$('#lb-img').alt=c.t;$('#lb-cap').textContent=`${p.nombre} · ${c.g} · ${c.t} · ${lbK+1} / ${p.caps.length}`}
+function openLB(i,k){lbP=i;lbK=k;showLB();if(!lb.open)lb.showModal()}
+$('#lb-prev').onclick=()=>{const n=P[lbP].caps.length;lbK=(lbK-1+n)%n;showLB()};
+$('#lb-next').onclick=()=>{lbK=(lbK+1)%P[lbP].caps.length;showLB()};
+$('#lb-x').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#lb-next').click();if(e.key==='ArrowLeft')$('#lb-prev').click()});
+
+/* Tema claro u oscuro: atributo propio (data-tema) para no depender del visor */
+const root=document.documentElement,tb=$('#tema'),mq=matchMedia('(prefers-color-scheme: dark)');
+const actual=()=>root.dataset.tema||root.dataset.theme||(mq.matches?'dark':'light');
+const etiqueta=()=>{const o=actual()==='dark';tb.textContent=o?'Modo claro':'Modo oscuro';tb.setAttribute('aria-pressed',String(o))};
+tb.onclick=()=>{const n=actual()==='dark'?'light':'dark';root.dataset.tema=n;try{localStorage.setItem('tema',n)}catch(e){}etiqueta()};
+mq.addEventListener('change',etiqueta);new MutationObserver(etiqueta).observe(root,{attributes:true,attributeFilter:['data-theme','data-tema']});etiqueta();
+
+if(stage.clientWidth/stage.clientHeight<1.05){app.mode='foco';app.sel=0}
+render();
+}
+</script>
+
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+{
+const app=window.app,stage=document.getElementById('stage'),canvas=document.getElementById('gl'),capaL=document.getElementById('labels'),ficha=document.getElementById('ficha');
+let R=null;
+try{R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});if(!R.getContext())R=null}catch(e){R=null}
+if(R&&app){
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>1-(1-t)**3,io2=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+R.setPixelRatio(Math.min(2,Math.max(1.25,devicePixelRatio)));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const ANI=R.capabilities.getMaxAnisotropy();
+const scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0xffffff,28,64);
+const cam=new THREE.PerspectiveCamera(30,1,.05,160);
+const hemi=new THREE.HemisphereLight(0xffffff,0xdcdcd8,1.5);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-7,12,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-7,near:1,far:44});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,.7);fill.position.set(9,5,7);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.ShadowMaterial({opacity:.13}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+const M={
+ body:new THREE.MeshStandardMaterial({color:0xf6f6f4,roughness:.78}),
+ soft:new THREE.MeshStandardMaterial({color:0xe4e4e0,roughness:.9}),
+ glass:new THREE.MeshStandardMaterial({color:0x0b0b0b,roughness:.32,metalness:.15}),
+ dot:new THREE.MeshBasicMaterial({color:0xcfcfcb}),
+ light:new THREE.MeshBasicMaterial({color:0xf2f2f0}),
+ plate:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),
+ edge:new THREE.LineBasicMaterial({color:0x111111,transparent:true,opacity:.6}),
+ flow:new THREE.LineBasicMaterial({color:0x111111,transparent:true,opacity:.35}),
+ ink:new THREE.MeshBasicMaterial({color:0x111111})
+};
+function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2,h/2);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function slab(w,h,d,r,b){b=b??Math.min(.025,d/3);const g=new THREE.ExtrudeGeometry(rr(w-2*b,h-2*b,Math.max(r-b,.004)),{depth:Math.max(d-2*b,.001),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:10});g.translate(0,0,-Math.max(d-2*b,.001)/2);g.computeVertexNormals();return g}
+function screenGeo(w,h,r){const g=new THREE.ShapeGeometry(rr(w,h,r),10),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g}
+const mk=(g,m,cast=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=cast;o.receiveShadow=true;return o};
+const scr=(w,h,r)=>new THREE.Mesh(screenGeo(w,h,r),new THREE.MeshBasicMaterial({color:0xd4d4d0,toneMapped:false}));
+const edges=g=>new THREE.LineSegments(new THREE.EdgesGeometry(g,25),M.edge);
+
+/* Dispositivos: cuerpo, pantalla (sw x sh) y medidas para encuadrar */
+const B={
+ monitor(){const b=new THREE.Group(),W=3.2,H=1.8,cy=2.02;
+  const sh=mk(slab(W+.2,H+.2,.14,.1),M.body);sh.position.set(0,cy,0);b.add(sh);
+  const fr=mk(slab(W+.1,H+.1,.02,.06),M.glass,false);fr.position.set(0,cy,.075);b.add(fr);
+  const s=scr(W,H,.03);s.position.set(0,cy,.088);b.add(s);
+  const nk=mk(slab(.34,1.06,.1,.04),M.body);nk.position.set(0,.56,-.11);b.add(nk);
+  const ba=mk(slab(1.25,.8,.06,.14),M.body);ba.rotation.x=-Math.PI/2;ba.position.set(0,.03,-.1);b.add(ba);
+  const h=cy+H/2+.1;return {b,s,sw:W,sh:H,w:W+.2,h,cy:h/2,hh:h/2+.05,bottom:0}},
+ laptop(){const b=new THREE.Group(),W=2.88,H=1.62,BW=3.12,BD=2.1,t=.09,a=.27,LH=H+.3;
+  const ba=mk(slab(BW,BD,t,.12),M.body);ba.rotation.x=-Math.PI/2;ba.position.set(0,t/2,0);b.add(ba);
+  const kb=new THREE.Mesh(new THREE.PlaneGeometry(2.64,.92),M.soft);kb.rotation.x=-Math.PI/2;kb.position.set(0,t+.003,-.28);b.add(kb);
+  const tp=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.58),M.soft);tp.rotation.x=-Math.PI/2;tp.position.set(0,t+.003,.6);b.add(tp);
+  const hg=new THREE.Group();hg.position.set(0,t,-BD/2+.05);hg.rotation.x=-a;b.add(hg);
+  const lid=mk(slab(BW,LH,.06,.12),M.body);lid.position.set(0,LH/2,-.03);hg.add(lid);
+  const fr=mk(slab(BW-.08,LH-.08,.012,.09),M.glass,false);fr.position.set(0,LH/2,.001);hg.add(fr);
+  const s=scr(W,H,.02);s.position.set(0,LH/2+.03,.009);hg.add(s);
+  const top=t+LH*Math.cos(a);return {b,s,sw:W,sh:H,w:BW,h:top,cy:top*.55,hh:top/2+.35,bottom:0}},
+ ventana(){const b=new THREE.Group(),W=3.2,H=1.8,cy=1.95,g=new THREE.Group();g.position.y=cy;b.add(g);
+  const sh=mk(slab(W+.14,H+.38,.1,.1),M.body);sh.position.y=.12;g.add(sh);
+  const fr=mk(slab(W+.04,H+.04,.012,.04),M.glass,false);fr.position.set(0,0,.052);g.add(fr);
+  const s=scr(W,H,.02);s.position.set(0,0,.06);g.add(s);
+  [0,1,2].forEach(k=>{const d=new THREE.Mesh(new THREE.CircleGeometry(.038,20),M.dot);d.position.set(-W/2+.1+k*.13,H/2+.155,.052);g.add(d)});
+  return {b,s,sw:W,sh:H,w:W+.14,h:cy+H/2+.32,cy:cy+.1,hh:(H+.4)/2+.25,bottom:cy-(H+.38)/2+.12,float:g,fy:cy}},
+ isla(){const b=new THREE.Group(),W=1.78,H=1.77,cy=1.9,g=new THREE.Group();g.position.y=cy;b.add(g);
+  const sh=mk(slab(W+.14,H+.14,.1,.18),M.glass);g.add(sh);
+  const s=scr(W,H,.13);s.position.set(0,0,.056);g.add(s);
+  const pill=mk(slab(1.08,.26,.1,.13),M.glass);pill.position.set(0,H/2+.42,0);g.add(pill);
+  const led=new THREE.Mesh(new THREE.CircleGeometry(.032,16),M.light);led.position.set(.38,H/2+.42,.052);g.add(led);
+  return {b,s,sw:W,sh:H,w:W+.14,h:cy+H/2+.6,cy:cy+.25,hh:(H+.7)/2+.3,bottom:cy-(H+.14)/2,float:g,fy:cy}}
+};
+
+/* Arquitectura: placas apiladas; la base de datos abajo, como cilindro */
+function capas(p,d){
+ const grp=new THREE.Group(),L=p.capas.filter(c=>!c.lado),lat=p.capas.find(c=>c.lado),n=L.length,pw=Math.min(d.w*.82,2.7),pd=1.45,gap=.5,items=[];
+ L.forEach((c,k)=>{const y=.34+(n-1-k)*gap,m=new THREE.Group();
+  if(k===n-1){const g=new THREE.CylinderGeometry(.6,.6,.34,48);m.add(mk(g,M.plate),edges(g))}
+  else{const g=slab(pw,pd,.06,.1,.012),o=mk(g,M.plate),e=edges(g);o.rotation.x=e.rotation.x=-Math.PI/2;m.add(o,e)}
+  grp.add(m);items.push({m,c,y,ax:pw/2})});
+ let la=null;
+ if(lat&&n>2){const t=items[1].y,bo=items[n-2].y,h=t-bo+.36,g=slab(.07,h,pd*.9,.03,.01),m=new THREE.Group(),x=-pw/2-.34;m.add(mk(g,M.plate),edges(g));m.position.x=x;grp.add(m);la={m,c:lat,y:(t+bo)/2,h,x}}
+ const top=items[0].y,bot=items[n-1].y,fx=pw/2-.28,fz=pd/2+.12;
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(fx,bot,fz),new THREE.Vector3(fx,top,fz)]),M.flow);
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),M.ink);dot.position.set(fx,top,fz);grp.add(line,dot);
+ grp.visible=false;
+ return {grp,items,lat:la,line,dot,top,bot,pw,lift:Math.max(0,top+.5-d.bottom)}}
+
+const N=app.P.length,SP=4.3,mundo=new THREE.Group(),bodies=[];scene.add(mundo);
+const D=app.P.map((p,i)=>{
+ const d=(B[p.disp]||B.monitor)(),x=(i-(N-1)/2)*SP,g=new THREE.Group();
+ g.position.set(x,0,-.3*((i-(N-1)/2)**2));g.rotation.y=-x*.045;g.add(d.b);mundo.add(g);
+ d.b.traverse(o=>{if(o.isMesh){o.userData.i=i;bodies.push(o)}});
+ d.g=g;d.i=i;d.ex=0;d.vs=1;d.k=capas(p,d);g.add(d.k.grp);return d});
+
+D.forEach(d=>{const p=app.P[d.i],b=document.createElement('button');
+ b.type='button';b.className='lbl dev';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.innerHTML=`<span>${app.esc(p.nombre)}</span>${app.sq(p.ia)}`;b.onclick=()=>app.select(d.i);capaL.append(b);d.lab=b;
+ const mkL=(it,cls)=>{const e=document.createElement('div');e.className='lbl capa'+(cls||'');e.innerHTML=`<b>${app.esc(it.c.n)}</b><span>${app.esc(it.c.t)}</span>`;capaL.append(e);it.el=e};
+ d.k.items.forEach(it=>mkL(it));if(d.k.lat)mkL(d.k.lat,' lat')});
+
+/* Texturas: la pantalla 3D muestra la captura elegida si encaja en su proporción; si no, la portada */
+const TL=new THREE.TextureLoader(),cache={};
+function tex(src,cb){let t=cache[src];if(t&&t.ok){cb(t);return}if(!t){t=TL.load(src,()=>{t.ok=1;t.w.forEach(f=>f(t))});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANI;t.w=[];cache[src]=t}t.w.push(cb)}
+function showCap(d){const p=app.P[d.i],c=p.caps[app.cap[d.i]],src=Math.abs(c.a-d.sw/d.sh)<.16?c.src:p.portada;if(d.src===src)return;d.src=src;
+ tex(src,t=>{if(d.src!==src)return;d.s.material.map=t;d.s.material.color.set(0xffffff);d.s.material.needsUpdate=true;wake()})}
+
+/* Tema */
+const nums=s=>(s.match(/[\d.]+/g)||[0,0,0]).map(Number);
+function theme(){const bg=getComputedStyle(stage).backgroundColor,ink=getComputedStyle(document.body).color,[r,g,b]=nums(bg),dark=(r*.3+g*.59+b*.11)<128;
+ scene.background.setStyle(bg);scene.fog.color.setStyle(bg);
+ M.body.color.set(dark?0x2b2b2a:0xf6f6f4);M.soft.color.set(dark?0x1f1f1e:0xe3e3df);M.plate.color.set(dark?0x1c1c1b:0xffffff);M.dot.color.set(dark?0x4b4b49:0xcfcfcb);
+ [M.edge,M.flow,M.ink].forEach(m=>m.color.setStyle(ink));
+ floor.material.opacity=dark?.55:.13;hemi.color.set(dark?0xa0a0a0:0xffffff);hemi.groundColor.set(dark?0x0e0e0e:0xdcdcd8);hemi.intensity=dark?1.15:1.5;sun.intensity=dark?1.9:2.4;wake()}
+const tmo=new MutationObserver(()=>requestAnimationFrame(theme));tmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-tema']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>requestAnimationFrame(theme));
+
+/* Cámara */
+const up=new THREE.Vector3(0,1,0),tmp=new THREE.Vector3(),dir=new THREE.Vector3();
+const cur={pos:new THREE.Vector3(0,5,22),tgt:new THREE.Vector3(0,1.4,0),sx:0,sy:0,yaw:0},goal={pos:new THREE.Vector3(),tgt:new THREE.Vector3(),sx:0,sy:0};
+let yawUser=0,W=1,H=1;
+function goalFor(){
+ const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),foco=app.mode==='foco',wide=W>=900,fw=(wide&&foco)?ficha.offsetWidth+40:0,asp=(W-fw)/H;let dist;
+ goal.sx=fw/2;goal.sy=0;
+ if(!foco){const half=(N-1)/2*SP+2.9;dist=Math.max(half/(t*asp),3.5/t);goal.tgt.set(0,1.5,-.35);dir.set(0,.22,1);dir.normalize().applyAxisAngle(up,cur.yaw)}
+ else{const d=D[app.sel],k=d.k,face=d.g.rotation.y+mundo.rotation.y;
+  if(app.capas){d.g.getWorldPosition(tmp);const top=k.lift+d.h,dH=(top/2+.45)/t,lab=(W<640?130:270)*2*dH*t/H,xL=-(Math.max(d.w/2,k.pw/2+(k.lat?.75:0))+.2),xR=k.pw/2+.2+lab;
+   dist=Math.max(dH,((xR-xL)/2)/(t*asp));goal.tgt.set((xL+xR)/2,top/2,0).applyAxisAngle(up,face).add(tmp);dir.set(0,.32,1).applyAxisAngle(up,face).normalize().applyAxisAngle(up,cur.yaw)}
+  else{/* Entra de frente a la pantalla hasta que ocupe el área de la galería */
+   const pl=wide?ficha.offsetLeft+ficha.offsetWidth+32:16,pr=wide?Math.max(innerWidth*.05,16):16,pt=wide?20:16,aw=W-pl-pr,ah=H-pt*2,a=d.sw/d.sh;
+   const rh=aw/ah>a?ah:aw/a;dist=d.sh*H/(2*t*rh);
+   d.s.getWorldPosition(goal.tgt);d.s.getWorldDirection(dir);goal.sx=pl+aw/2-W/2;goal.sy=pt+ah/2-H/2}}
+ goal.pos.copy(goal.tgt).addScaledVector(dir,dist)}
+
+function size(){W=stage.clientWidth;H=stage.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();wake()}
+const ro=new ResizeObserver(size);ro.observe(stage);
+
+const v=new THREE.Vector3();
+function px(o,x,y,z){v.set(x,y,z);o.localToWorld(v);v.project(cam);return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H,v.z]}
+function labels(){
+ D.forEach(d=>{
+  const showDev=app.mode==='todos'&&d.vs>.9;d.lab.classList.toggle('on',showDev);
+  if(showDev){const [x,y]=px(d.g,0,0,1.05);d.lab.style.transform=`translate(${x}px,${y}px) translate(-50%,0)`}
+  const k=d.k;
+  k.items.forEach(it=>{const on=d.ex>.05&&it.v>.6;it.el.classList.toggle('on',on);if(d.ex>.01){const [x,y]=px(k.grp,it.ax+.16,it.m.position.y,0);it.el.style.transform=`translate(${x}px,${y}px) translate(0,-50%)`;it.el.style.maxWidth=Math.max(120,Math.min(300,W-x-12))+'px'}});
+  if(k.lat){const it=k.lat,on=d.ex>.05&&it.v>.6;it.el.classList.toggle('on',on);if(d.ex>.01){const [x,y]=px(k.grp,it.x-.1,it.y+it.h/2,0),lw=it.el.offsetWidth;it.el.style.transform=`translate(${Math.max(8,x-lw)}px,${y}px) translate(0,-100%)`}}
+ })}
+
+function applyEx(d,T){const k=d.k,e=d.ex;k.grp.visible=e>.001;d.b.position.y=k.lift*ease(e);
+ k.items.forEach((it,j)=>{const q=clamp(e*1.7-(k.items.length-1-j)*.13,0,1),s=ease(q);it.v=q;it.m.visible=q>.01;it.m.position.y=it.y*s;it.m.scale.setScalar(.35+.65*s)});
+ if(k.lat){const q=clamp(e*1.7-.6,0,1);k.lat.v=q;k.lat.m.visible=q>.01;k.lat.m.position.y=k.lat.y;k.lat.m.scale.set(1,ease(q)+.001,1)}
+ const fl=e>.97&&!rm.matches;k.line.visible=e>.97;k.dot.visible=fl;
+ if(fl){const ph=(T*.32)%2,u=io2(ph<1?ph:ph-1);k.dot.position.y=ph<1?k.top-(k.top-k.bot)*u:k.bot+(k.top-k.bot)*u}}
+
+/* Bucle: dibuja solo mientras el visor se ve y la galería no lo tapa */
+let raf=0,last=0,vis=true,T=0,arrived=false,key='';
+function wake(){if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){
+ raf=0;const dt=Math.min(.05,(now-last)/1000)||.016;last=now;const still=rm.matches;if(!still)T+=dt;
+ const kk=still?1:1-Math.exp(-dt*3.3),foco=app.mode==='foco';
+ cur.yaw+=(yawUser-cur.yaw)*(still?1:1-Math.exp(-dt*9));
+ mundo.rotation.y+=((!foco&&!still?Math.sin(T*.3)*.035:0)-mundo.rotation.y)*kk;
+ let moving=false;
+ D.forEach(d=>{const want=foco&&app.capas&&d.i===app.sel?1:0;if(d.ex!==want){moving=true;d.ex=still?want:clamp(d.ex+Math.sign(want-d.ex)*dt*1.3,0,1)}
+  applyEx(d,T);if(d.float)d.float.position.y=d.fy+(still||foco?0:Math.sin(T*1.15+d.i)*.05)});
+ D.forEach(d=>{const want=!foco||d.i===app.sel?1:0;if(d.vs!==want){moving=true;d.vs=still?want:clamp(d.vs+Math.sign(want-d.vs)*dt*2.4,0,1)}const s=Math.max(.001,ease(d.vs));d.g.scale.setScalar(s);d.g.visible=d.vs>.01});
+ goalFor();
+ const far=cur.pos.distanceTo(goal.pos)+cur.tgt.distanceTo(goal.tgt);
+ moving=moving||far>.003||Math.abs(goal.sx-cur.sx)>.3||Math.abs(goal.sy-cur.sy)>.3;
+ cur.pos.lerp(goal.pos,kk);cur.tgt.lerp(goal.tgt,kk);cur.sx+=(goal.sx-cur.sx)*kk;cur.sy+=(goal.sy-cur.sy)*kk;
+ if(Math.abs(cur.sx)>.5||Math.abs(cur.sy)>.5)cam.setViewOffset(W,H,-cur.sx,-cur.sy,W,H);else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
+ cam.position.copy(cur.pos);cam.lookAt(cur.tgt);
+ R.render(scene,cam);labels();
+ if(foco&&!app.capas&&!arrived&&far<.04&&D.every(d=>d.i===app.sel||d.vs<.02)&&D[app.sel].ex===0){arrived=true;app.galeria(true)}
+ if(arrived)return;
+ if(moving||!still)wake()}
+const vo=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)wake()});vo.observe(stage);
+
+/* Puntero: arrastrar gira, tocar elige */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+function pick(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ const h=ray.intersectObjects(bodies,false).find(h=>D[h.object.userData.i].g.visible);return h?h.object.userData.i:-1}
+canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,yaw:yawUser,drag:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{
+ if(down){const dx=e.clientX-down.x;if(Math.abs(dx)>6)down.drag=true;if(down.drag){yawUser=clamp(down.yaw-dx*.004,-.5,.5);wake()}}
+ else if(e.pointerType==='mouse')canvas.style.cursor=pick(e)>=0?'pointer':'grab'});
+canvas.addEventListener('pointerup',e=>{if(down&&!down.drag){const i=pick(e);if(i>=0&&(app.mode!=='foco'||app.sel!==i))app.select(i)}down=null});
+canvas.addEventListener('pointercancel',()=>{down=null});
+
+app.hooks.push(()=>{const k=app.mode+'|'+app.sel+'|'+app.capas;if(k!==key){key=k;arrived=false;yawUser=0;app.galeria(false)}D.forEach(showCap);wake()});
+app.con3d=true;
+theme();size();D.forEach(showCap);
+setTimeout(()=>app.P.forEach((p,i)=>tex(p.portada,()=>{})),1200);
+requestAnimationFrame(()=>{stage.classList.add('con3d');app.render()});
+}
+}
 </script>
 </body>
 </html>
